@@ -1,0 +1,18 @@
+[
+  {
+    "ContainingType": "Logistics.Fms.API.Controllers.FleetController",
+    "Method": "ReceiveMission",
+    "RelativePath": "api/Fleet",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "orderData",
+        "Type": "Logistics.Shared.Models.MovementOrder",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  }
+]

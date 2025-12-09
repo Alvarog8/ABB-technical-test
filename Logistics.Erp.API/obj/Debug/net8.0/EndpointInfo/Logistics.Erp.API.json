@@ -1,0 +1,135 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Logistics ERP API",
+    "description": "API for managing pallet movement orders.",
+    "version": "v1"
+  },
+  "paths": {
+    "/api/Orders": {
+      "get": {
+        "tags": [
+          "Orders"
+        ],
+        "summary": "Retrieves the full history of movement orders registered in the system.",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Orders"
+        ],
+        "summary": "Creates a new movement order and dispatches it to the Fleet Management System (FMS).",
+        "requestBody": {
+          "description": "Source and Target locations for the pallet.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOrderRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOrderRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOrderRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "201": {
+            "description": "Order created and dispatched successfully."
+          },
+          "400": {
+            "description": "Invalid request data or business rule violation."
+          }
+        }
+      }
+    },
+    "/api/Orders/callback": {
+      "post": {
+        "tags": [
+          "Orders"
+        ],
+        "summary": "Callback endpoint designed to be consumed by the FMS.\r\nUpdates the status of an existing order (e.g., PickedUp, Delivered).",
+        "requestBody": {
+          "description": "Contains the order ID and the new status.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateStatusDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateStatusDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateStatusDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Status updated successfully."
+          },
+          "404": {
+            "description": "The order ID provided does not exist."
+          },
+          "400": {
+            "description": "Invalid status transition or data format."
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CreateOrderRequest": {
+        "required": [
+          "sourceLocation",
+          "targetLocation"
+        ],
+        "type": "object",
+        "properties": {
+          "sourceLocation": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "targetLocation": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateStatusDto": {
+        "type": "object",
+        "properties": {
+          "orderId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "newStatus": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

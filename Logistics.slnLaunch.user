@@ -1,0 +1,22 @@
+[
+  {
+    "Name": "Nuevo perfil",
+    "Projects": [
+      {
+        "Path": "Logistics.Erp.API\\Logistics.Erp.API.csproj",
+        "Action": "Start",
+        "DebugTarget": "https"
+      },
+      {
+        "Path": "Logistics.Fms.API\\Logistics.Fms.API.csproj",
+        "Action": "Start",
+        "DebugTarget": "https"
+      },
+      {
+        "Path": "Logistics.Traceability.Worker\\Logistics.Traceability.Worker.csproj",
+        "Action": "Start",
+        "DebugTarget": "Logistics.Traceability.Worker"
+      }
+    ]
+  }
+]

@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Logistics.Erp.API</name>
+    </assembly>
+    <members>
+        <member name="T:Logistics.Erp.API.Controllers.OrdersController">
+            <summary>
+            Manages the lifecycle of pallet movement orders.
+            Acts as the primary entry point for creating missions and receiving status updates.
+            </summary>
+        </member>
+        <member name="M:Logistics.Erp.API.Controllers.OrdersController.GetAllOrders">
+            <summary>
+            Retrieves the full history of movement orders registered in the system.
+            </summary>
+            <returns>A list of all orders with their current status.</returns>
+        </member>
+        <member name="M:Logistics.Erp.API.Controllers.OrdersController.CreateOrder(Logistics.Shared.Dtos.CreateOrderRequest)">
+            <summary>
+            Creates a new movement order and dispatches it to the Fleet Management System (FMS).
+            </summary>
+            <param name="request">Source and Target locations for the pallet.</param>
+            <returns>The created order with its initial 'Pending' status.</returns>
+            <response code="201">Order created and dispatched successfully.</response>
+            <response code="400">Invalid request data or business rule violation.</response>
+        </member>
+        <member name="M:Logistics.Erp.API.Controllers.OrdersController.UpdateStatus(Logistics.Shared.Dtos.UpdateStatusDto)">
+            <summary>
+            Callback endpoint designed to be consumed by the FMS.
+            Updates the status of an existing order (e.g., PickedUp, Delivered).
+            </summary>
+            <param name="updateDto">Contains the order ID and the new status.</param>
+            <response code="200">Status updated successfully.</response>
+            <response code="404">The order ID provided does not exist.</response>
+            <response code="400">Invalid status transition or data format.</response>
+        </member>
+        <member name="T:Logistics.Erp.API.Services.OrdersService">
+            <summary>
+            Implements the business logic for Order Management.
+            Handles database persistence, FMS communication, and audit logging.
+            </summary>
+        </member>
+        <member name="M:Logistics.Erp.API.Services.OrdersService.SendLogMenssage(Logistics.Shared.Models.MovementOrder)">
+            <summary>
+            Helper method to push audit logs to RabbitMQ without blocking the main flow.
+            </summary>
+        </member>
+        <member name="M:Logistics.Erp.API.Services.OrdersService.CreateOrderAsync(Logistics.Shared.Dtos.CreateOrderRequest)">
+            <summary>
+            Orchestrates the creation of an order:
+            1. Persist to DB.
+            2. Notify FMS via HTTP.
+            3. Log event to RabbitMQ.
+            </summary>
+        </member>
+        <member name="M:Logistics.Erp.API.Services.OrdersService.UpdateStatusAsync(Logistics.Shared.Dtos.UpdateStatusDto)">
+            <summary>
+            Processes callbacks from the FMS to update order status.
+            </summary>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Logistics.Fms.API</name>
+    </assembly>
+    <members>
+        <member name="T:Logistics.Fms.API.Controllers.FleetController">
+            <summary>
+            Manages the fleet of Autonomous Mobile Robots (AMRs).
+            Acts as the interface to receive and schedule transport missions from the ERP.
+            </summary>
+        </member>
+        <member name="M:Logistics.Fms.API.Controllers.FleetController.ReceiveMission(Logistics.Shared.Models.MovementOrder)">
+            <summary>
+            Receives a movement order from the ERP and schedules a robot for execution.
+            Implements a "Fire-and-Forget" pattern to avoid blocking the ERP while the robot moves.
+            </summary>
+            <param name="orderData">The details of the mission (Source, Target, ID).</param>
+            <returns>HTTP 202 Accepted, indicating the mission is queued for processing.</returns>
+        </member>
+        <member name="T:Logistics.Fms.API.Services.FleetService">
+            <summary>
+            Simulates the logic of the Fleet Management System (FMS).
+            Handles the lifecycle of a robotic mission (Accept -> Pick -> Deliver).
+            </summary>
+        </member>
+        <member name="M:Logistics.Fms.API.Services.FleetService.UpdateStatusInDb(Logistics.Shared.Data.LogisticsContext,System.Guid,Logistics.Shared.Models.OrderStatusEnum)">
+            <summary>
+            Persists the status locally. 
+            Even though the DB is shared in this test, this simulates the FMS maintaining its own state.
+            </summary>
+        </member>
+        <member name="M:Logistics.Fms.API.Services.FleetService.ProcessArmMissionAsync(System.Guid,System.String,System.String)">
+            <summary>
+            Simulates the physical execution of a mission by an AMR.
+            Uses Task.Delay to represent travel time.
+            </summary>
+        </member>
+    </members>
+</doc>

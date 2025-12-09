@@ -1,0 +1,14 @@
+﻿{
+  "$schema": "http://json.schemastore.org/launchsettings.json",
+  "profiles": {
+    "Logistics.Traceability.Worker": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "environmentVariables": {
+        "DOTNET_ENVIRONMENT": "Development",
+
+        "LOGISTICSDB": "Server=localhost,1433;Database=LogisticsDB;User Id=sa;Password=TuPasswordFuerte123!;TrustServerCertificate=True;"
+      }
+    }
+  }
+}

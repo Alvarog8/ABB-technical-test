@@ -1,0 +1,12 @@
+C:\Users\Álvaro\Desktop\Logistics\Logistics.Shared\bin\Debug\net8.0\Logistics.Shared.deps.json
+C:\Users\Álvaro\Desktop\Logistics\Logistics.Shared\bin\Debug\net8.0\Logistics.Shared.dll
+C:\Users\Álvaro\Desktop\Logistics\Logistics.Shared\bin\Debug\net8.0\Logistics.Shared.pdb
+C:\Users\Álvaro\Desktop\Logistics\Logistics.Shared\obj\Debug\net8.0\Logistics.Shared.csproj.AssemblyReference.cache
+C:\Users\Álvaro\Desktop\Logistics\Logistics.Shared\obj\Debug\net8.0\Logistics.Shared.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Álvaro\Desktop\Logistics\Logistics.Shared\obj\Debug\net8.0\Logistics.Shared.AssemblyInfoInputs.cache
+C:\Users\Álvaro\Desktop\Logistics\Logistics.Shared\obj\Debug\net8.0\Logistics.Shared.AssemblyInfo.cs
+C:\Users\Álvaro\Desktop\Logistics\Logistics.Shared\obj\Debug\net8.0\Logistics.Shared.csproj.CoreCompileInputs.cache
+C:\Users\Álvaro\Desktop\Logistics\Logistics.Shared\obj\Debug\net8.0\Logistics.Shared.dll
+C:\Users\Álvaro\Desktop\Logistics\Logistics.Shared\obj\Debug\net8.0\refint\Logistics.Shared.dll
+C:\Users\Álvaro\Desktop\Logistics\Logistics.Shared\obj\Debug\net8.0\Logistics.Shared.pdb
+C:\Users\Álvaro\Desktop\Logistics\Logistics.Shared\obj\Debug\net8.0\ref\Logistics.Shared.dll
